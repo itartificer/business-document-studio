@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client Action Registration for Drag-and-Drop Editor -->
+    <record id="action_doc_studio_client" model="ir.actions.client">
+        <name>Document Studio Editor</name>
+        <tag>business_doc_studio.document_studio</tag>
+        <target>current</target>
+    </record>
+
+    <!-- Templates Window Action -->
+    <record id="action_doc_template" model="ir.actions.act_window">
+        <name>Document Templates</name>
+        <res_model>doc.template</res_model>
+        <view_mode>tree,form</view_mode>
+        <help type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Document Template!
+            </p>
+            <p>
+                Design bespoke documents using our drag-and-drop studio builder.
+            </p>
+        </help>
+    </record>
+
+    <!-- Themes Window Action -->
+    <record id="action_doc_theme" model="ir.actions.act_window">
+        <name>Document Themes</name>
+        <res_model>doc.theme</res_model>
+        <view_mode>tree,form</view_mode>
+        <help type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a custom Style Theme
+            </p>
+            <p>
+                Define brand colors, spacing grids, and custom typography settings.
+            </p>
+        </help>
+    </record>
+
+    <!-- Root Menu Item -->
+    <menuitem id="menu_doc_studio_root" 
+              name="Document Studio" 
+              web_icon="business_doc_studio,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Sub-menu Category -->
+    <menuitem id="menu_doc_studio_config" 
+              name="Studio Designer" 
+              parent="menu_doc_studio_root" 
+              sequence="10"/>
+
+    <!-- Navigation Leaf Items -->
+    <menuitem id="menu_doc_template" 
+              name="Templates" 
+              parent="menu_doc_studio_config" 
+              action="action_doc_template" 
+              sequence="10"/>
+
+    <menuitem id="menu_doc_theme" 
+              name="Themes" 
+              parent="menu_doc_studio_config" 
+              action="action_doc_theme" 
+              sequence="20"/>
+
+    <menuitem id="menu_doc_branding_wizard" 
+              name="One-Click Branding" 
+              parent="menu_doc_studio_root" 
+              action="action_doc_branding_wizard" 
+              sequence="20"/>
+</odoo>

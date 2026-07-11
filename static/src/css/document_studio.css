@@ -1,0 +1,275 @@
+/* Document Studio Workspace Layout */
+.o_doc_studio {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #0F172A !important; /* Dark blue slate background */
+    color: #E2E8F0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow: hidden;
+}
+
+/* Studio Header Toolbar */
+.studio-toolbar {
+    height: 60px;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #1E293B;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.studio-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F8FAFC;
+    background: linear-gradient(135deg, #38BDF8, #818CF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.studio-actions .btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.studio-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Side Panels */
+.studio-sidebar {
+    width: 280px;
+    background-color: #1E293B;
+    border-right: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.studio-sidebar-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.widget-palette {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.draggable-widget {
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #CBD5E1;
+    cursor: grab;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.draggable-widget:hover {
+    border-color: #38BDF8;
+    background-color: #1E293B;
+    transform: translateY(-2px);
+    color: #F8FAFC;
+}
+
+.draggable-widget i {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #38BDF8;
+}
+
+/* Center Editor Canvas */
+.studio-canvas-container {
+    flex: 1;
+    background-color: #0F172A;
+    background-image: radial-gradient(#334155 1px, transparent 0);
+    background-size: 24px 24px;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.studio-page-canvas {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 800px;
+    min-height: 1120px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    padding: 50px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Canvas Drop Zones */
+.studio-zone {
+    border: 2px dashed #CBD5E1;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.studio-zone::before {
+    content: attr(data-zone-name);
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: #475569;
+    color: #F8FAFC;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.studio-zone.drag-over {
+    border-color: #38BDF8;
+    background-color: rgba(56, 189, 248, 0.05);
+}
+
+/* Element Row/Block on Canvas */
+.canvas-block {
+    position: relative;
+    border: 1px solid transparent;
+    transition: border 0.15s ease;
+}
+
+.canvas-block:hover {
+    border: 1.5px dashed #818CF8;
+}
+
+.canvas-block.active {
+    border: 2px solid #6366F1 !important;
+}
+
+/* Controls Overlay for Blocks */
+.block-actions {
+    position: absolute;
+    top: -24px;
+    right: 4px;
+    display: none;
+    background: #6366F1;
+    border-radius: 4px 4px 0 0;
+    padding: 2px 6px;
+    z-index: 100;
+}
+
+.canvas-block:hover .block-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.block-actions button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Properties Panel */
+.studio-properties {
+    width: 320px;
+    background-color: #1E293B;
+    border-left: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.properties-group {
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.properties-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94A3B8;
+    margin-bottom: 6px;
+}
+
+.properties-input {
+    width: 100%;
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: #F8FAFC;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.properties-input:focus {
+    outline: none;
+    border-color: #38BDF8;
+}
+
+/* Color Palette Selectors */
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.15);
+}
+
+.color-swatch.active {
+    border-color: #FFFFFF;
+}
+
+/* Glassmorphic Modal */
+.studio-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.studio-modal-content {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    width: 500px;
+    max-width: 90%;
+    color: #F8FAFC;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}

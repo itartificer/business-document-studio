@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!-- Main Client Action Template -->
+    <t t-name="business_doc_studio.DocumentStudio" owl="1">
+        <div class="o_doc_studio">
+            <!-- Top Toolbar -->
+            <div class="studio-toolbar">
+                <div class="d-flex align-items-center">
+                    <span class="studio-title"><i class="fa fa-paint-brush me-2"/>Business Document Studio</span>
+                    <span class="badge bg-secondary ms-3 text-uppercase" style="font-size: 9px;"><t t-esc="state.templateName"/></span>
+                </div>
+                <div class="studio-actions d-flex gap-2">
+                    <button class="btn btn-primary" t-on-click="saveTemplate">
+                        <i class="fa fa-save me-1"/> Save Changes
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="openBrandingWizard">
+                        <i class="fa fa-magic me-1"/> Branding Wizard
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="exportTemplate">
+                        <i class="fa fa-download me-1"/> Export Package
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="triggerImportClick">
+                        <i class="fa fa-upload me-1"/> Import Package
+                    </button>
+                    <input type="file" id="studio-import-file" class="d-none" accept=".json" t-on-change="importTemplate"/>
+                    <button class="btn btn-info text-white" t-on-click="toggleAIHelper">
+                        <i class="fa fa-lightbulb-o me-1"/> AI Designer
+                    </button>
+                    <button class="btn btn-danger" t-on-click="closeStudio">
+                        <i class="fa fa-times"/> Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workspace Main -->
+            <div class="studio-main">
+                <!-- Left Sidebar: Widgets & Themes -->
+                <div class="studio-sidebar">
+                    <div class="d-flex border-bottom border-secondary">
+                        <button class="flex-fill btn btn-link text-white text-decoration-none py-3" 
+                                t-att-class="state.sidebarTab === 'widgets' ? 'bg-secondary font-weight-bold' : ''"
+                                t-on-click="() => this.switchTab('widgets')">
+                            Widgets
+                        </button>
+                        <button class="flex-fill btn btn-link text-white text-decoration-none py-3"
+                                t-att-class="state.sidebarTab === 'theme' ? 'bg-secondary font-weight-bold' : ''"
+                                t-on-click="() => this.switchTab('theme')">
+                            Theme Builder
+                        </button>
+                    </div>
+
+                    <!-- Widgets Palette -->
+                    <div t-if="state.sidebarTab === 'widgets'" class="flex-fill d-flex flex-column">
+                        <div class="studio-sidebar-header">Draggable Components</div>
+                        <div class="widget-palette">
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'company_logo')">
+                                <i class="fa fa-picture-o"/> Logo
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'company_info')">
+                                <i class="fa fa-building-o"/> Company Info
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'partner_info')">
+                                <i class="fa fa-user"/> Customer Address
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'field')">
+                                <i class="fa fa-database"/> Record Field
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'text_block')">
+                                <i class="fa fa-text-width"/> Text Block
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'table')">
+                                <i class="fa fa-table"/> Products Table
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'tax_summary')">
+                                <i class="fa fa-calculator"/> Taxes &amp; Total
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'barcode')">
+                                <i class="fa fa-barcode"/> Barcode
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'qr_code')">
+                                <i class="fa fa-qrcode"/> QR Code
+                            </div>
+                            <div class="draggable-widget" draggable="true" t-on-dragstart="(e) => this.onDragStart(e, 'signature')">
+                                <i class="fa fa-pencil"/> Signature
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme Settings Editor -->
+                    <div t-if="state.sidebarTab === 'theme'" class="flex-fill">
+                        <ThemeEditor theme="state.theme" onChange="onThemeChange"/>
+                    </div>
+                </div>
+
+                <!-- Center Canvas Editor -->
+                <div class="studio-canvas-container">
+                    <div class="studio-page-canvas">
+                        <!-- Canvas Header Area -->
+                        <div class="studio-zone" data-zone-name="Header (Repeats)"
+                             t-on-dragover="onDragOver" t-on-drop="(e) => this.onDrop(e, 'header')"
+                             t-att-class="state.dragOverZone === 'header' ? 'drag-over' : ''">
+                            <t t-foreach="state.layout.header || []" t-as="block" t-key="block.id || block_index">
+                                <div class="canvas-block" t-att-class="state.activeBlockId === block.id ? 'active' : ''"
+                                     t-on-click="(e) => this.selectBlock(e, block)">
+                                    <div class="block-actions">
+                                        <button t-on-click="(e) => this.moveBlock(e, 'header', block_index, -1)"><i class="fa fa-arrow-up"/></button>
+                                        <button t-on-click="(e) => this.moveBlock(e, 'header', block_index, 1)"><i class="fa fa-arrow-down"/></button>
+                                        <button t-on-click="(e) => this.deleteBlock(e, 'header', block_index)"><i class="fa fa-trash"/></button>
+                                    </div>
+                                    <t t-if="block.type === 'row'">
+                                        <div class="row">
+                                            <div t-foreach="block.columns || []" t-as="col" t-key="col_index" 
+                                                 t-att-class="'col-' + (col.width || 12) + ' border border-dashed border-secondary p-2'">
+                                                <div class="text-muted text-center py-1" style="font-size: 9px;">Column <t t-esc="col.width"/>/12</div>
+                                                <div t-foreach="col.widgets || []" t-as="widget" t-key="widget_index" class="p-1 border bg-light text-dark my-1" style="font-size: 11px;">
+                                                    <i class="fa fa-cubes me-1"/> <t t-esc="widget.type"/> (<t t-esc="widget.field_path || widget.label || 'Default'"/>)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="p-2 border bg-light text-dark my-1" style="font-size: 11px;">
+                                            <i class="fa fa-cube me-1"/> <t t-esc="block.type"/> (<t t-esc="block.field_path || block.label || 'Default'"/>)
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Canvas Body Area -->
+                        <div class="studio-zone" data-zone-name="Body (Flowing Content)"
+                             t-on-dragover="onDragOver" t-on-drop="(e) => this.onDrop(e, 'body')"
+                             t-att-class="state.dragOverZone === 'body' ? 'drag-over' : ''">
+                            <t t-foreach="state.layout.body || []" t-as="block" t-key="block.id || block_index">
+                                <div class="canvas-block" t-att-class="state.activeBlockId === block.id ? 'active' : ''"
+                                     t-on-click="(e) => this.selectBlock(e, block)">
+                                    <div class="block-actions">
+                                        <button t-on-click="(e) => this.moveBlock(e, 'body', block_index, -1)"><i class="fa fa-arrow-up"/></button>
+                                        <button t-on-click="(e) => this.moveBlock(e, 'body', block_index, 1)"><i class="fa fa-arrow-down"/></button>
+                                        <button t-on-click="(e) => this.deleteBlock(e, 'body', block_index)"><i class="fa fa-trash"/></button>
+                                    </div>
+                                    <t t-if="block.type === 'row'">
+                                        <div class="row">
+                                            <div t-foreach="block.columns || []" t-as="col" t-key="col_index" 
+                                                 t-att-class="'col-' + (col.width || 12) + ' border border-dashed border-secondary p-2'">
+                                                <div class="text-muted text-center py-1" style="font-size: 9px;">Column <t t-esc="col.width"/>/12</div>
+                                                <div t-foreach="col.widgets || []" t-as="widget" t-key="widget_index" class="p-1 border bg-light text-dark my-1" style="font-size: 11px;">
+                                                    <i class="fa fa-cubes me-1"/> <t t-esc="widget.type"/> (<t t-esc="widget.field_path || widget.label || 'Default'"/>)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="p-2 border bg-light text-dark my-1" style="font-size: 11px;">
+                                            <i class="fa fa-cube me-1"/> <t t-esc="block.type"/> (<t t-esc="block.field_path || block.label || 'Default'"/>)
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Canvas Footer Area -->
+                        <div class="studio-zone" data-zone-name="Footer (Repeats)"
+                             t-on-dragover="onDragOver" t-on-drop="(e) => this.onDrop(e, 'footer')"
+                             t-att-class="state.dragOverZone === 'footer' ? 'drag-over' : ''">
+                            <t t-foreach="state.layout.footer || []" t-as="block" t-key="block.id || block_index">
+                                <div class="canvas-block" t-att-class="state.activeBlockId === block.id ? 'active' : ''"
+                                     t-on-click="(e) => this.selectBlock(e, block)">
+                                    <div class="block-actions">
+                                        <button t-on-click="(e) => this.moveBlock(e, 'footer', block_index, -1)"><i class="fa fa-arrow-up"/></button>
+                                        <button t-on-click="(e) => this.moveBlock(e, 'footer', block_index, 1)"><i class="fa fa-arrow-down"/></button>
+                                        <button t-on-click="(e) => this.deleteBlock(e, 'footer', block_index)"><i class="fa fa-trash"/></button>
+                                    </div>
+                                    <t t-if="block.type === 'row'">
+                                        <div class="row">
+                                            <div t-foreach="block.columns || []" t-as="col" t-key="col_index" 
+                                                 t-att-class="'col-' + (col.width || 12) + ' border border-dashed border-secondary p-2'">
+                                                <div class="text-muted text-center py-1" style="font-size: 9px;">Column <t t-esc="col.width"/>/12</div>
+                                                <div t-foreach="col.widgets || []" t-as="widget" t-key="widget_index" class="p-1 border bg-light text-dark my-1" style="font-size: 11px;">
+                                                    <i class="fa fa-cubes me-1"/> <t t-esc="widget.type"/> (<t t-esc="widget.field_path || widget.label || 'Default'"/>)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="p-2 border bg-light text-dark my-1" style="font-size: 11px;">
+                                            <i class="fa fa-cube me-1"/> <t t-esc="block.type"/> (<t t-esc="block.field_path || block.label || 'Default'"/>)
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Properties panel -->
+                <div class="studio-properties">
+                    <div class="studio-sidebar-header">Properties Editor</div>
+                    <t t-if="state.activeBlock">
+                        <WidgetProperties block="state.activeBlock" onChange="onWidgetPropertyChange"/>
+                    </t>
+                    <t t-else="">
+                        <div class="p-4 text-center text-muted" style="font-size: 12px;">
+                            Click any item on the canvas to configure its fonts, margins, alignments, and field paths.
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Premium AI Designer Assistant Modal -->
+            <div t-if="state.showAIModal" class="studio-modal">
+                <div class="studio-modal-content">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="m-0 text-info"><i class="fa fa-lightbulb-o me-2"/>AI Designer Assistant</h4>
+                        <button class="btn btn-link text-white p-0" t-on-click="toggleAIHelper"><i class="fa fa-times"/></button>
+                    </div>
+                    <p class="text-muted" style="font-size: 12px;">
+                        Optimize margins, colors, and legal terms automatically.
+                    </p>
+                    <div class="d-flex flex-column gap-2">
+                        <button class="btn btn-secondary text-start py-2" t-on-click="runAIOptimizeLayout">
+                            <i class="fa fa-align-left me-2 text-info"/> Optimize Layout Grid &amp; Align Margins
+                        </button>
+                        <button class="btn btn-secondary text-start py-2" t-on-click="runAIRecommendColors">
+                            <i class="fa fa-tint me-2 text-info"/> Suggest Colors matching Brand
+                        </button>
+                        <button class="btn btn-secondary text-start py-2" t-on-click="runAIGenerateTerms">
+                            <i class="fa fa-file-text-o me-2 text-info"/> Generate Boilerplate Terms &amp; Conditions
+                        </button>
+                    </div>
+                    <div t-if="state.aiFeedback" class="mt-3 p-3 bg-dark border border-secondary rounded text-info" style="font-size: 11px;">
+                        <i class="fa fa-info-circle me-1"/> <t t-esc="state.aiFeedback"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Theme Editor Subcomponent -->
+    <t t-name="business_doc_studio.ThemeEditor" owl="1">
+        <div class="d-flex flex-column gap-3 p-3">
+            <div class="properties-group">
+                <div class="properties-label">Font Family</div>
+                <select class="properties-input" t-model="props.theme.font_family" t-on-change="updateTheme">
+                    <option value="inter">Inter (Modern Sans)</option>
+                    <option value="roboto">Roboto (Clean Sans)</option>
+                    <option value="montserrat">Montserrat (Geometric Sans)</option>
+                    <option value="outfit">Outfit (Premium Rounded)</option>
+                    <option value="playfair">Playfair Display (Elegant Serif)</option>
+                    <option value="courier">Courier Prime (Technical)</option>
+                </select>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Spacing Style</div>
+                <select class="properties-input" t-model="props.theme.spacing" t-on-change="updateTheme">
+                    <option value="compact">Compact (Tight)</option>
+                    <option value="normal">Normal (Standard)</option>
+                    <option value="relaxed">Relaxed (Breathable)</option>
+                </select>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Table Border Style</div>
+                <select class="properties-input" t-model="props.theme.table_style" t-on-change="updateTheme">
+                    <option value="clean">Clean Outline</option>
+                    <option value="borderless">Borderless Modern</option>
+                    <option value="classic">Classic Grid</option>
+                </select>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Theme Primary Color</div>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="color" class="properties-input" style="width: 50px; height: 32px; padding: 2px;"
+                           t-model="props.theme.primary_color" t-on-change="updateTheme"/>
+                    <input type="text" class="properties-input flex-fill" t-model="props.theme.primary_color" t-on-change="updateTheme"/>
+                </div>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Theme Secondary Color</div>
+                <div class="d-flex align-items-center gap-2">
+                    <input type="color" class="properties-input" style="width: 50px; height: 32px; padding: 2px;"
+                           t-model="props.theme.secondary_color" t-on-change="updateTheme"/>
+                    <input type="text" class="properties-input flex-fill" t-model="props.theme.secondary_color" t-on-change="updateTheme"/>
+                </div>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Text Color</div>
+                <input type="color" class="properties-input" t-model="props.theme.text_color" t-on-change="updateTheme"/>
+            </div>
+            <div class="properties-group">
+                <div class="properties-label">Zebra Table Striping</div>
+                <div class="form-check form-switch mt-1">
+                    <input class="form-check-input" type="checkbox" id="themeZebra" t-model="props.theme.table_zebra" t-on-change="updateTheme"/>
+                    <label class="form-check-label text-muted" for="themeZebra" style="font-size: 11px;">Enable alternate zebra rows</label>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Widget Properties Subcomponent -->
+    <t t-name="business_doc_studio.WidgetProperties" owl="1">
+        <div class="d-flex flex-column gap-3 p-3">
+            <div class="properties-group">
+                <div class="properties-label">Widget Type</div>
+                <input type="text" class="properties-input bg-secondary text-muted" readonly="1" t-att-value="props.block.type"/>
+            </div>
+            
+            <t t-if="props.block.type !== 'divider' &amp;&amp; props.block.type !== 'spacer'">
+                <div class="properties-group">
+                    <div class="properties-label">Field Label</div>
+                    <input type="text" class="properties-input" t-model="props.block.label" t-on-input="updateProperty"/>
+                </div>
+            </t>
+
+            <t t-if="props.block.type === 'field' || props.block.type === 'barcode' || props.block.type === 'qr_code'">
+                <div class="properties-group">
+                    <div class="properties-label">Dynamic Field Path</div>
+                    <input type="text" class="properties-input" placeholder="e.g. partner_id.name"
+                           t-model="props.block.field_path" t-on-input="updateProperty"/>
+                    <span class="text-muted" style="font-size: 9px;">Resolves recursively using dot notation.</span>
+                </div>
+            </t>
+
+            <t t-if="props.block.type === 'text_block' || props.block.type === 'custom_html'">
+                <div class="properties-group">
+                    <div class="properties-label">Content (HTML / Text)</div>
+                    <textarea class="properties-input" rows="4" t-model="props.block.content" t-on-input="updateProperty"></textarea>
+                </div>
+            </t>
+
+            <div class="properties-group">
+                <div class="properties-label">Text Alignment</div>
+                <select class="properties-input" t-model="props.block.align" t-on-change="updateProperty">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                </select>
+            </div>
+
+            <div class="properties-group">
+                <div class="properties-label">Visibility Condition</div>
+                <input type="text" class="properties-input" placeholder="e.g. has_tax or object.amount_tax &gt; 0"
+                       t-model="props.block.condition" t-on-input="updateProperty"/>
+                <span class="text-muted" style="font-size: 9px;">Evaluates truthiness on the record model.</span>
+            </div>
+        </div>
+    </t>
+</templates>

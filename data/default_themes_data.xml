@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Corporate Blue Theme -->
+    <record id="theme_corporate_blue" model="doc.theme">
+        <field name="name">Corporate Blue</field>
+        <field name="font_family">inter</field>
+        <field name="primary_color">#1E40AF</field>
+        <field name="secondary_color">#6B7280</field>
+        <field name="text_color">#1F2937</field>
+        <field name="bg_color">#FFFFFF</field>
+        <field name="border_color">#E5E7EB</field>
+        <field name="spacing">normal</field>
+        <field name="border_style">solid</field>
+        <field name="header_style">clean</field>
+        <field name="footer_style">basic</field>
+        <field name="table_style">clean</field>
+        <field name="table_header_bg">#F3F4F6</field>
+        <field name="table_zebra" eval="True"/>
+    </record>
+
+    <!-- Corporate Dark Theme -->
+    <record id="theme_corporate_dark" model="doc.theme">
+        <field name="name">Corporate Dark</field>
+        <field name="font_family">roboto</field>
+        <field name="primary_color">#0F172A</field>
+        <field name="secondary_color">#475569</field>
+        <field name="text_color">#0F172A</field>
+        <field name="bg_color">#FFFFFF</field>
+        <field name="border_color">#E2E8F0</field>
+        <field name="spacing">normal</field>
+        <field name="border_style">solid</field>
+        <field name="header_style">banner</field>
+        <field name="footer_style">basic</field>
+        <field name="table_style">clean</field>
+        <field name="table_header_bg">#0F172A</field>
+        <field name="table_zebra" eval="True"/>
+    </record>
+
+    <!-- Emerald Luxury Theme -->
+    <record id="theme_emerald_luxury" model="doc.theme">
+        <field name="name">Emerald Luxury</field>
+        <field name="font_family">playfair</field>
+        <field name="primary_color">#064E3B</field>
+        <field name="secondary_color">#D97706</field>
+        <field name="text_color">#111827</field>
+        <field name="bg_color">#FFFBEB</field>
+        <field name="border_color">#FDE68A</field>
+        <field name="spacing">relaxed</field>
+        <field name="border_style">solid</field>
+        <field name="header_style">clean</field>
+        <field name="footer_style">multi_column</field>
+        <field name="table_style">borderless</field>
+        <field name="table_header_bg">#FEF3C7</field>
+        <field name="table_zebra" eval="False"/>
+    </record>
+
+    <!-- Modern Minimalist -->
+    <record id="theme_modern_minimalist" model="doc.theme">
+        <field name="name">Modern Minimalist</field>
+        <field name="font_family">outfit</field>
+        <field name="primary_color">#111827</field>
+        <field name="secondary_color">#9CA3AF</field>
+        <field name="text_color">#374151</field>
+        <field name="bg_color">#FFFFFF</field>
+        <field name="border_color">#F3F4F6</field>
+        <field name="spacing">relaxed</field>
+        <field name="border_style">none</field>
+        <field name="header_style">minimal</field>
+        <field name="footer_style">compact</field>
+        <field name="table_style">borderless</field>
+        <field name="table_header_bg">#FFFFFF</field>
+        <field name="table_zebra" eval="False"/>
+    </record>
+
+    <!-- Tech Indigo -->
+    <record id="theme_tech_indigo" model="doc.theme">
+        <field name="name">Tech Indigo</field>
+        <field name="font_family">montserrat</field>
+        <field name="primary_color">#4F46E5</field>
+        <field name="secondary_color">#06B6D4</field>
+        <field name="text_color">#1E293B</field>
+        <field name="bg_color">#FFFFFF</field>
+        <field name="border_color">#E2E8F0</field>
+        <field name="spacing">compact</field>
+        <field name="border_style">solid</field>
+        <field name="header_style">clean</field>
+        <field name="footer_style">compact</field>
+        <field name="table_style">clean</field>
+        <field name="table_header_bg">#EEF2F6</field>
+        <field name="table_zebra" eval="True"/>
+    </record>
+</odoo>

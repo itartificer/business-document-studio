@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Master Action Report for Studio Custom Designs -->
+    <record id="action_report_studio_document" model="ir.actions.report">
+        <name>Studio Custom Document</name>
+        <model>res.partner</model>
+        <report_type>qweb-pdf</report_type>
+        <report_name>business_doc_studio.studio_pdf_report_template</report_name>
+        <report_file>business_doc_studio.studio_pdf_report_template</report_file>
+        <binding_model_id ref="base.model_res_partner"/>
+        <!-- Kept detached from default print actions to avoid showing as duplicate menu item -->
+    </record>
+
+    <!-- Master QWeb Template for rendering compiled template HTML -->
+    <template id="studio_pdf_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <!-- Fetch compiled HTML from the active template -->
+                <t t-set="studio_tpl_id" t-value="data.get('studio_template_id')"/>
+                <t t-set="studio_tpl" t-value="doc.env['doc.template'].browse(studio_tpl_id)"/>
+                <!-- Output compiled structure directly -->
+                <t t-out="studio_tpl.compile_html(doc)"/>
+            </t>
+        </t>
+    </template>
+</odoo>

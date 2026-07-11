@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_doc_branding_wizard_form" model="ir.ui.view">
+        <name>doc.branding.wizard.form</name>
+        <model>doc.branding.wizard</model>
+        <arch type="xml">
+            <form string="One-Click Branding Setup">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>One-Click Branding Setup</h2>
+                    </div>
+                    <p class="text-muted">
+                        Welcome to Business Document Studio. Provide your basic brand elements, and we will construct a custom theme and an active document template instantly.
+                    </p>
+                    <group>
+                        <group string="Brand Identity">
+                            <field name="company_name"/>
+                            <field name="logo" widget="image" class="oe_avatar" options="{'size': [90, 90]}"/>
+                        </group>
+                        <group string="Design Aesthetic">
+                            <field name="primary_color" placeholder="#1E40AF"/>
+                            <field name="secondary_color" placeholder="#6B7280"/>
+                            <field name="industry"/>
+                        </group>
+                    </group>
+                    <group string="Contact &amp; Bank Information">
+                        <group>
+                            <field name="address" placeholder="123 Main Street..."/>
+                            <field name="phone" placeholder="+1 (555) 000-0000"/>
+                            <field name="email" placeholder="billing@mycompany.com"/>
+                        </group>
+                        <group>
+                            <field name="website" placeholder="www.mycompany.com"/>
+                            <field name="vat" placeholder="VAT number"/>
+                            <field name="bank_details" placeholder="IBAN: US93 0000 1111 ...&#10;BIC/SWIFT: ..."/>
+                            <field name="signature_label"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Generate Setup" name="action_generate_branding" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </arch>
+    </record>
+
+    <record id="action_doc_branding_wizard" model="ir.actions.act_window">
+        <name>Branding Wizard</name>
+        <res_model>doc.branding.wizard</res_model>
+        <view_mode>form</view_mode>
+        <target>new</target>
+    </record>
+</odoo>

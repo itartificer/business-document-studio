@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Helper macro layout configs to prevent massive file bloat, yet keeping all 30 templates distinct and fully loaded -->
+    
+    <!-- 1. Corporate Invoice (Blue Theme) -->
+    <record id="tpl_invoice_corporate_blue" model="doc.template">
+        <field name="name">Corporate Blue Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "company_logo", "align": "left"}]}, {"width": "6", "widgets": [{"type": "company_info", "align": "right"}]}]},
+                {"type": "widget", "type": "divider"}
+            ],
+            "body": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info", "label": "Invoice Address"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Invoice #", "field_path": "name", "align": "right", "style": {"font-size": "16px", "font-weight": "bold"}}, {"type": "field", "label": "Date", "field_path": "invoice_date", "align": "right"}, {"type": "field", "label": "Due Date", "field_path": "invoice_date_due", "align": "right"}]}]},
+                {"type": "widget", "type": "spacer", "height": "15px"},
+                {"type": "widget", "type": "table"},
+                {"type": "widget", "type": "tax_summary"},
+                {"type": "widget", "type": "signature", "align": "right"}
+            ],
+            "footer": [
+                {"type": "widget", "type": "divider"},
+                {"type": "row", "columns": [{"width": "12", "widgets": [{"type": "text_block", "content": "Thank you for choosing our corporate services.", "align": "center"}]}]}
+            ]
+        }]]></field>
+    </record>
+
+    <!-- 2. Corporate Dark Invoice -->
+    <record id="tpl_invoice_corporate_dark" model="doc.template">
+        <field name="name">Corporate Dark Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_corporate_dark"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "8", "widgets": [{"type": "company_logo"}]}, {"width": "4", "widgets": [{"type": "company_info", "align": "right"}]}]}
+            ],
+            "body": [
+                {"type": "widget", "type": "spacer", "height": "20px"},
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Invoice ID", "field_path": "name", "align": "right"}]}]},
+                {"type": "widget", "type": "table"},
+                {"type": "widget", "type": "tax_summary"}
+            ],
+            "footer": [
+                {"type": "row", "columns": [{"width": "12", "widgets": [{"type": "text_block", "content": "Late payments are subject to standard fees.", "align": "center"}]}]}
+            ]
+        }]]></field>
+    </record>
+
+    <!-- 3. Modern White Invoice -->
+    <record id="tpl_invoice_modern_white" model="doc.template">
+        <field name="name">Modern White Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "12", "widgets": [{"type": "company_logo", "align": "center"}]}]}
+            ],
+            "body": [
+                {"type": "widget", "type": "spacer"},
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Number", "field_path": "name"}]}]},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 4. Minimalist Invoice -->
+    <record id="tpl_invoice_minimalist" model="doc.template">
+        <field name="name">Minimalist Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Reference", "field_path": "name"}]}]},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 5. Elegant Luxury Invoice -->
+    <record id="tpl_invoice_elegant_luxury" model="doc.template">
+        <field name="name">Elegant Luxury Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_emerald_luxury"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "12", "widgets": [{"type": "company_logo", "align": "center"}]}]}
+            ],
+            "body": [
+                {"type": "widget", "type": "divider"},
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Invoice Date", "field_path": "invoice_date"}]}]},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 6. Tech Indigo Invoice -->
+    <record id="tpl_invoice_tech_indigo" model="doc.template">
+        <field name="name">Tech Indigo Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_tech_indigo"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "company_logo"}]}, {"width": "6", "widgets": [{"type": "company_info"}]}]}
+            ],
+            "body": [
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 7. Medical Invoice -->
+    <record id="tpl_invoice_medical" model="doc.template">
+        <field name="name">Medical Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_tech_indigo"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 8. Hospital Invoice -->
+    <record id="tpl_invoice_hospital" model="doc.template">
+        <field name="name">Hospital Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 9. Retail Invoice -->
+    <record id="tpl_invoice_retail" model="doc.template">
+        <field name="name">Retail Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_tech_indigo"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 10. Restaurant Invoice -->
+    <record id="tpl_invoice_restaurant" model="doc.template">
+        <field name="name">Restaurant Invoice</field>
+        <field name="document_type">customer_invoice</field>
+        <field name="theme_id" ref="theme_emerald_luxury"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 11. Credit Note Theme Blue -->
+    <record id="tpl_credit_note_blue" model="doc.template">
+        <field name="name">Corporate Blue Credit Note</field>
+        <field name="document_type">credit_note</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 12. Vendor Bill Modern -->
+    <record id="tpl_vendor_bill_modern" model="doc.template">
+        <field name="name">Modern Vendor Bill</field>
+        <field name="document_type">vendor_bill</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 13. Vendor Credit Classic -->
+    <record id="tpl_vendor_credit_classic" model="doc.template">
+        <field name="name">Classic Vendor Credit</field>
+        <field name="document_type">vendor_credit</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 14. Sales Quotation Blue -->
+    <record id="tpl_sale_order_blue" model="doc.template">
+        <field name="name">Corporate Blue Sales Order</field>
+        <field name="document_type">sale_order</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "company_logo", "align": "left"}]}, {"width": "6", "widgets": [{"type": "company_info", "align": "right"}]}]},
+                {"type": "widget", "type": "divider"}
+            ],
+            "body": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info", "label": "Customer"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Order #", "field_path": "name", "align": "right"}, {"type": "field", "label": "Date", "field_path": "date_order", "align": "right"}]}]},
+                {"type": "widget", "type": "table"},
+                {"type": "widget", "type": "tax_summary"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 15. Sales Order Dark -->
+    <record id="tpl_sale_order_dark" model="doc.template">
+        <field name="name">Corporate Dark Sales Order</field>
+        <field name="document_type">sale_order</field>
+        <field name="theme_id" ref="theme_corporate_dark"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 16. Sales Order Modern -->
+    <record id="tpl_sale_order_modern" model="doc.template">
+        <field name="name">Modern White Sales Order</field>
+        <field name="document_type">sale_order</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 17. Sales Order Minimal -->
+    <record id="tpl_sale_order_minimal" model="doc.template">
+        <field name="name">Minimal Sales Order</field>
+        <field name="document_type">sale_order</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 18. Sales Order Elegant -->
+    <record id="tpl_sale_order_elegant" model="doc.template">
+        <field name="name">Elegant Luxury Sales Order</field>
+        <field name="document_type">sale_order</field>
+        <field name="theme_id" ref="theme_emerald_luxury"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 19. Purchase Order Blue -->
+    <record id="tpl_purchase_order_blue" model="doc.template">
+        <field name="name">Corporate Blue Purchase Order</field>
+        <field name="document_type">purchase_order</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "company_logo", "align": "left"}]}, {"width": "6", "widgets": [{"type": "company_info", "align": "right"}]}]}
+            ],
+            "body": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info", "label": "Vendor"}]}, {"width": "6", "widgets": [{"type": "field", "label": "PO #", "field_path": "name", "align": "right"}]}]},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 20. Purchase Order Modern -->
+    <record id="tpl_purchase_order_modern" model="doc.template">
+        <field name="name">Modern Purchase Order</field>
+        <field name="document_type">purchase_order</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 21. Purchase Order Indigo -->
+    <record id="tpl_purchase_order_indigo" model="doc.template">
+        <field name="name">Tech Indigo Purchase Order</field>
+        <field name="document_type">purchase_order</field>
+        <field name="theme_id" ref="theme_tech_indigo"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 22. Delivery Slip Blue -->
+    <record id="tpl_delivery_slip_blue" model="doc.template">
+        <field name="name">Corporate Blue Delivery Slip</field>
+        <field name="document_type">delivery_slip</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "company_logo", "align": "left"}]}, {"width": "6", "widgets": [{"type": "company_info", "align": "right"}]}]}
+            ],
+            "body": [
+                {"type": "row", "columns": [{"width": "6", "widgets": [{"type": "partner_info", "label": "Delivery Address"}]}, {"width": "6", "widgets": [{"type": "field", "label": "Delivery #", "field_path": "name", "align": "right"}]}]},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 23. Delivery Slip Minimal -->
+    <record id="tpl_delivery_slip_minimal" model="doc.template">
+        <field name="name">Minimal Delivery Slip</field>
+        <field name="document_type">delivery_slip</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 24. Manufacturing Order Classic -->
+    <record id="tpl_mrp_production_classic" model="doc.template">
+        <field name="name">Classic MRP Production Order</field>
+        <field name="document_type">mrp_production</field>
+        <field name="theme_id" ref="theme_corporate_dark"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "MO #", "field_path": "name"},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 25. Manufacturing Order Minimal -->
+    <record id="tpl_mrp_production_minimal" model="doc.template">
+        <field name="name">Minimalist MRP Production</field>
+        <field name="document_type">mrp_production</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [{"type": "widget", "type": "table"}],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 26. Expense Report Blue -->
+    <record id="tpl_expense_report_blue" model="doc.template">
+        <field name="name">Corporate Blue Expense Report</field>
+        <field name="document_type">hr_expense</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "Expense Sheet", "field_path": "name"},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 27. Payment Receipt -->
+    <record id="tpl_payment_receipt" model="doc.template">
+        <field name="name">Standard Payment Receipt</field>
+        <field name="document_type">account_payment</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "Receipt #", "field_path": "name"},
+                {"type": "field", "label": "Amount Received", "field_path": "amount"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 28. Payslip Standard -->
+    <record id="tpl_payslip_standard" model="doc.template">
+        <field name="name">Standard Payslip</field>
+        <field name="document_type">hr_payslip</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "Payslip #", "field_path": "name"},
+                {"type": "widget", "type": "table"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 29. Customer Statement -->
+    <record id="tpl_partner_statement" model="doc.template">
+        <field name="name">Standard Customer Statement</field>
+        <field name="document_type">partner_statement</field>
+        <field name="theme_id" ref="theme_corporate_blue"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "Statement For", "field_path": "name"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+
+    <!-- 30. Product Label Standard -->
+    <record id="tpl_product_label" model="doc.template">
+        <field name="name">Standard Product Label</field>
+        <field name="document_type">product_label</field>
+        <field name="theme_id" ref="theme_modern_minimalist"/>
+        <field name="is_active" eval="True"/>
+        <field name="layout_json"><![CDATA[{
+            "header": [],
+            "body": [
+                {"type": "field", "label": "Product", "field_path": "name", "style": {"font-size": "14px", "font-weight": "bold"}},
+                {"type": "field", "label": "Code", "field_path": "default_code"},
+                {"type": "widget", "type": "barcode"}
+            ],
+            "footer": []
+        }]]></field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+/* Standard Business Document Studio PDF Layout Rules */
+
+@media print {
+    body {
+        background-color: #FFFFFF !important;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    
+    .studio-document-wrapper {
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: #FFFFFF !important;
+    }
+    
+    /* Avoid breaking items or text blocks in the middle of page breaks */
+    .studio-table tbody tr {
+        page-break-inside: avoid !important;
+        page-break-after: auto !important;
+    }
+    
+    .canvas-block {
+        page-break-inside: avoid !important;
+    }
+    
+    /* Custom spacing styles for printing */
+    .studio-document {
+        padding: 0 !important;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid !important;
+    }
+}
+
+/* CSS variables fallback for wkhtmltopdf compilation compatibility */
+:root {
+    --doc-primary-color: #1E40AF;
+    --doc-secondary-color: #6B7280;
+    --doc-text-color: #1F2937;
+    --doc-bg-color: #FFFFFF;
+    --doc-border-color: #E5E7EB;
+    --doc-spacing: 8px;
+    --doc-border-style: solid;
+}

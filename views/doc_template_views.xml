@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template Tree View -->
+    <record id="view_doc_template_tree" model="ir.ui.view">
+        <name>doc.template.tree</name>
+        <model>doc.template</model>
+        <arch type="xml">
+            <tree string="Templates">
+                <field name="name"/>
+                <field name="document_type"/>
+                <field name="theme_id"/>
+                <field name="is_active" widget="boolean_toggle"/>
+            </tree>
+        </arch>
+    </record>
+
+    <!-- Template Form View -->
+    <record id="view_doc_template_form" model="ir.ui.view">
+        <name>doc.template.form</name>
+        <model>doc.template</model>
+        <arch type="xml">
+            <form string="Document Template">
+                <header>
+                    <button name="action_activate" string="Activate" type="object" class="btn-primary" 
+                            attrs="{'invisible': [('is_active', '=', True)]}"/>
+                    <!-- Design in Studio client action button -->
+                    <button string="Design in Studio" type="action" class="btn-info text-white" 
+                            name="%(action_doc_studio_client)d"/>
+                    <button name="action_duplicate" string="Duplicate Template" type="object" class="btn-secondary"/>
+                    <field name="is_active" widget="boolean_toggle" readonly="1" class="float-end mt-2"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Elegant Customer Invoice"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="document_type"/>
+                            <field name="theme_id"/>
+                        </group>
+                        <group>
+                            <field name="paperformat_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Designer JSON Data" name="layout">
+                            <group>
+                                <field name="layout_json" nolabel="1" readonly="1" style="font-family: monospace; font-size: 11px;"/>
+                            </group>
+                        </page>
+                        <page string="Custom CSS Stylesheet" name="css">
+                            <field name="custom_css" placeholder="/* Inject your custom CSS rules here */" style="font-family: monospace;"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </arch>
+    </record>
+
+    <!-- Theme Tree View -->
+    <record id="view_doc_theme_tree" model="ir.ui.view">
+        <name>doc.theme.tree</name>
+        <model>doc.theme</model>
+        <arch type="xml">
+            <tree string="Themes">
+                <field name="name"/>
+                <field name="font_family"/>
+                <field name="primary_color" widget="color"/>
+                <field name="secondary_color" widget="color"/>
+                <field name="spacing"/>
+            </tree>
+        </arch>
+    </record>
+
+    <!-- Theme Form View -->
+    <record id="view_doc_theme_form" model="ir.ui.view">
+        <name>doc.theme.form</name>
+        <model>doc.theme</model>
+        <arch type="xml">
+            <form string="Theme Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Modern Minimalist Theme"/></h1>
+                    </div>
+                    <group string="Typography &amp; Layout">
+                        <group>
+                            <field name="font_family"/>
+                            <field name="spacing"/>
+                        </group>
+                        <group>
+                            <field name="border_style"/>
+                        </group>
+                    </group>
+                    <group string="Brand Color Scheme">
+                        <group>
+                            <field name="primary_color" widget="color"/>
+                            <field name="secondary_color" widget="color"/>
+                        </group>
+                        <group>
+                            <field name="text_color" widget="color"/>
+                            <field name="bg_color" widget="color"/>
+                            <field name="border_color" widget="color"/>
+                        </group>
+                    </group>
+                    <group string="Lines Table Styling">
+                        <group>
+                            <field name="table_style"/>
+                            <field name="table_zebra"/>
+                        </group>
+                        <group>
+                            <field name="table_header_bg" widget="color"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Custom Rules CSS">
+                            <field name="custom_css" placeholder="/* Custom CSS variables or overrides */" style="font-family: monospace;"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </arch>
+    </record>
+</odoo>
